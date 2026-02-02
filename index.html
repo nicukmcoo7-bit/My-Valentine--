@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Will You Be My Valentine? ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  max-width: 90%;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+.question {
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 10px;
+}
+
+#noBtn {
+  background: #eee;
+  color: #333;
+  position: absolute;
+}
+
+.message {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #444;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Netlify Form (Hidden) -->
+<form name="valentine-response" method="POST" data-netlify="true" hidden>
+  <input type="text" name="response" id="responseField">
+</form>
+
+<div class="card">
+  <h1>Will You Be My Valentine? 💖</h1>
+
+  <div class="question" id="question">
+    Q1. Where did we meet for the first time?
+  </div>
+
+  <button id="yesBtn">YES ❤️</button>
+  <button id="noBtn">NO 🙈</button>
+
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+const questions = [
+  "Q1. Where did we meet for the first time?",
+  "Q2. What was the first gift you gave me?",
+  "Q3. When is my birthday?"
+];
+
+const sweetMessages = [
+  "You make my heart smile 💕",
+  "Every click reminds me of you 😍",
+  "Love you a little more each time 💖",
+  "You are my favorite notification 💌",
+  "My heart says YES already ❤️"
+];
+
+const noMessages = [
+  "Are you sure? 😏",
+  "Think again 💭",
+  "Nice try 😜",
+  "You can't escape 😈",
+  "My heart says NO to your NO 💔"
+];
+
+let qIndex = 0;
+
+document.body.addEventListener("click", () => {
+  document.getElementById("message").innerText =
+    sweetMessages[Math.floor(Math.random()*sweetMessages.length)];
+});
+
+document.getElementById("question").addEventListener("click", (e) => {
+  e.stopPropagation();
+  qIndex = (qIndex + 1) % questions.length;
+  e.target.innerText = questions[qIndex];
+});
+
+document.getElementById("yesBtn").onclick = () => {
+  document.getElementById("responseField").value = "YES ❤️";
+  fetch("/", { method: "POST", body: new FormData(document.forms[0]) });
+  setTimeout(() => {
+    window.location.href = "love.html";
+  }, 500);
+};
+
+const noBtn = document.getElementById("noBtn");
+let noIndex = 0;
+
+function moveNoButton() {
+  noBtn.innerText = noMessages[noIndex % noMessages.length];
+  noIndex++;
+
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  document.getElementById("responseField").value = "NO 😒";
+  fetch("/", { method: "POST", body: new FormData(document.forms[0]) });
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  moveNoButton();
+});
+</script>
+
+</body>
+</html>
